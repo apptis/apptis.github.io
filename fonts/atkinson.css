@@ -1,0 +1,6 @@
+/* Police « lecture facile » Atkinson Hyperlegible (Braille Institute, licence libre SIL OFL, voir OFL.txt).
+   Tout est dans ce dossier : rien n'est téléchargé sur internet. */
+@font-face{font-family:'Atkinson Hyperlegible';src:url('AtkinsonHyperlegible-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url('AtkinsonHyperlegible-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+/* Note : le « 0 » a été arrondi (sans barre) à la demande. Les polices d'origine à zéro barré
+   sont gardées dans le dossier outils (…-zero-barre.woff) si on veut revenir en arrière. */
