@@ -929,7 +929,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='364',FBMAIL='picsbythais@gmail.com';
+const APPV='365',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 async function fbShot(bl){try{const w=innerWidth,h=innerHeight,ht=document.documentElement,cl=document.body.cloneNode(true);cl.querySelectorAll('script,#fbq').forEach(n=>n.remove());
 if(bl){const tw=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())if(/\d/.test(tw.currentNode.nodeValue)&&!/^(STYLE|SCRIPT|TEXTAREA)$/.test(tw.currentNode.parentNode.nodeName))L.push(tw.currentNode);L.forEach(n=>{const sp=document.createElement('span');sp.setAttribute('style','filter:blur(7px)');n.parentNode.replaceChild(sp,n);sp.appendChild(n)});cl.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(n=>n.setAttribute('style',(n.getAttribute('style')||'')+';filter:blur(7px)'))}cl.style.margin='-'+(scrollY||0)+'px 0 0 0';cl.style.transform='none';
@@ -1597,6 +1597,7 @@ ${so('fix','Mes charges fixes',sFix)}<div class="cd lxg">${b.fix.map(x=>{const o
 ${so('cpg',MODE()==='pro'&&PROR()?'Mes catégories':'Mes enveloppes',MODE()==='pro'&&PROR()?String(S.pro.cats.length):b.env.length+' · '+eur(b.env.reduce((t,x)=>t+(+x.a||0),0)))}<div class="cpgv">${catInl()}</div></div></details>
 <button class="btn grn" data-act="tpl">Utiliser ce budget pour les mois suivants</button>
 ${so('sv','Mon épargne',sSv)}${svbud().replace(/<h2[^>]*>.*?<\/h2>/,'')}</div></details>${MODE()==='pro'?'':'<button class="btn soft" data-act="eomgo0" style="margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;min-height:45px;padding:6px 14px 6px 12px;background:var(--cd);border:1px solid var(--bd);border-radius:18px;color:var(--tx);font-size:15px;font-weight:650;box-shadow:none"><span>🌸 Ranger ce que je n’ai pas dépensé</span><small class="mu" style="font-weight:400;font-size:14px">›</small></button>'}${so('buf','Mon matelas de sécurité',eur(S.buf))}${bufHTML()}</div></details>${so('bak','Sauvegarde et installation','')}<div class="cd"><p class="mu sm">${bk()}<label>Importer une copie<input id="imp" type="file" accept=".json,application/json"></label><div id="fb" hidden><p class="mu sm">Copie ce texte et garde-le précieusement :</p><textarea id="fbt" readonly></textarea></div>
+<button class="btn soft" data-act="onbshow" style="margin-top:8px">Revoir la visite guidée</button><button class="btn ghost" data-act="onbold" style="margin-top:6px">Aller plus loin : import, coach, ambiance…</button>
 <details><summary class="mu">Installer sur l’écran d’accueil</summary><p class="mu sm">iPhone : bouton Partager, puis « Sur l’écran d’accueil ». Android : menu ⋮, puis « Ajouter à l’écran d’accueil ».</p></details></div></div></details>`}
 /* ===== Prévisions & Pro ===== */
 const PC=['#ff2e7e','#f5a524','#7c6cf0','#34b27b','#2fa6d8','#e0693a','#b04fd0','#6b8e23','#d4577a','#5c7cfa','#8d6e63'];
@@ -4490,7 +4491,7 @@ async function updChk(){const ok='serviceWorker' in navigator&&/^https?:$/.test(
 try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!UPDHAD){UPDHAD=true;return}UPDW=true;updBar();updSt()})}catch(e){}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="updchk"],[data-act="updgo"],[data-act="updlater"],[data-act="jrcopy"],[data-act="jrclr"]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.act;if(a==='updchk')return updChk();if(a==='jrcopy'){const tx=logTxt();const ok=()=>toast('Journal copié 🌷');try{navigator.clipboard.writeText(tx).then(ok,()=>{window.prompt('Copie ce texte :',tx)})}catch(x){window.prompt('Copie ce texte :',tx)}return}if(a==='jrclr'){try{localStorage.removeItem(LOGK)}catch(x){}toast('Journal vidé 🌷');if(typeof render==='function')render();return}if(a==='updlater'){const b=$('#updbar');if(b)b.remove();return}try{save()}catch(x){}location.reload()},true);
 
-window.LB_VERSION='364';
+window.LB_VERSION='365';
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 </script></body></html>
 
