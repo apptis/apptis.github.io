@@ -906,11 +906,11 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='362',FBMAIL='picsbythais@gmail.com';
+const APPV='363',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 async function fbShot(bl){try{const w=innerWidth,h=innerHeight,ht=document.documentElement,cl=document.body.cloneNode(true);cl.querySelectorAll('script,#fbq').forEach(n=>n.remove());
-if(bl){const tw=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())if(/\d/.test(tw.currentNode.nodeValue)&&!/^(STYLE|SCRIPT|TEXTAREA)$/.test(tw.currentNode.parentNode.nodeName))L.push(tw.currentNode);L.forEach(n=>{const sp=document.createElement('span');sp.setAttribute('style','filter:blur(7px)');n.parentNode.replaceChild(sp,n);sp.appendChild(n)});cl.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(n=>n.setAttribute('style',(n.getAttribute('style')||'')+';filter:blur(7px)'))}cl.style.margin='0';cl.style.transform='translateY('+(-(scrollY||0))+'px)';
-const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/:root/g,'html')+'\n*{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}';
+if(bl){const tw=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())if(/\d/.test(tw.currentNode.nodeValue)&&!/^(STYLE|SCRIPT|TEXTAREA)$/.test(tw.currentNode.parentNode.nodeName))L.push(tw.currentNode);L.forEach(n=>{const sp=document.createElement('span');sp.setAttribute('style','filter:blur(7px)');n.parentNode.replaceChild(sp,n);sp.appendChild(n)});cl.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(n=>n.setAttribute('style',(n.getAttribute('style')||'')+';filter:blur(7px)'))}cl.style.margin='-'+(scrollY||0)+'px 0 0 0';cl.style.transform='none';
+const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/:root/g,'html')+'\n*{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;scrollbar-width:none}*::-webkit-scrollbar{display:none}';
 const x=new XMLSerializer().serializeToString(cl).replace(/^<body/,'<body');
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><foreignObject width="100%" height="100%"><html xmlns="http://www.w3.org/1999/xhtml" class="'+esc(ht.className)+'" style="'+esc(ht.getAttribute('style')||'')+';width:'+w+'px;height:'+h+'px;overflow:hidden"><head><style>'+css.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</style></head>'+x+'</html></foreignObject></svg>';
 const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
@@ -4402,7 +4402,7 @@ async function updChk(){const ok='serviceWorker' in navigator&&/^https?:$/.test(
 try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!UPDHAD){UPDHAD=true;return}UPDW=true;updBar();updSt()})}catch(e){}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="updchk"],[data-act="updgo"],[data-act="updlater"],[data-act="jrcopy"],[data-act="jrclr"]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.act;if(a==='updchk')return updChk();if(a==='jrcopy'){const tx=logTxt();const ok=()=>toast('Journal copié 🌷');try{navigator.clipboard.writeText(tx).then(ok,()=>{window.prompt('Copie ce texte :',tx)})}catch(x){window.prompt('Copie ce texte :',tx)}return}if(a==='jrclr'){try{localStorage.removeItem(LOGK)}catch(x){}toast('Journal vidé 🌷');if(typeof render==='function')render();return}if(a==='updlater'){const b=$('#updbar');if(b)b.remove();return}try{save()}catch(x){}location.reload()},true);
 
-window.LB_VERSION='362';
+window.LB_VERSION='363';
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 </script></body></html>
 
