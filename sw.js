@@ -1,5 +1,5 @@
 /* Love Budget : fonctionne hors-ligne. Change VERSION à chaque mise à jour de l'app. */
-const VERSION = 'lb-331';
+const VERSION = 'lb-336';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './fonts/atkinson.css', './fonts/AtkinsonHyperlegible-Regular.woff', './fonts/AtkinsonHyperlegible-Bold.woff'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
