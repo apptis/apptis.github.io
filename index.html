@@ -940,7 +940,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='406',FBMAIL='picsbythais@gmail.com';
+const APPV='407',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 async function fbShot(bl){try{const w=innerWidth,h=innerHeight,ht=document.documentElement,cl=document.body.cloneNode(true);cl.querySelectorAll('script,#fbq').forEach(n=>n.remove());
 if(bl){const tw=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())if(/\d/.test(tw.currentNode.nodeValue)&&!/^(STYLE|SCRIPT|TEXTAREA)$/.test(tw.currentNode.parentNode.nodeName))L.push(tw.currentNode);L.forEach(n=>{const sp=document.createElement('span');sp.setAttribute('style','filter:blur(7px)');n.parentNode.replaceChild(sp,n);sp.appendChild(n)});cl.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(n=>n.setAttribute('style',(n.getAttribute('style')||'')+';filter:blur(7px)'))}cl.style.margin='-'+(scrollY||0)+'px 0 0 0';cl.style.transform='none';
@@ -4975,7 +4975,10 @@ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.d
 if(msg)msg.textContent='Le fichier n’a pas pu être enregistré ici 🌷'}
 function remBan(){const mk=today().slice(0,7);if(!hasData()||(S.drv&&S.drv.slice(0,7)===mk)||S.rem===mk)return'';return`<div class="rmb"><span>💛 Copie de secours ?</span><button class="rmg" data-act="${TLOC()?'remcp':'drv'}">Faire une copie</button><button class="rmx" data-act="remno" aria-label="Plus tard">✕</button></div>`}
 async function dlFile(fn,txt){try{const dl=typeof claude!=='undefined'&&await claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});toast('Fichier enregistré ✓');return}}catch(e){}
-const f=$('#fb');if(f){f.hidden=false;$('#fbt').value=txt}toast('Copie le texte ci-dessous et garde-le précieusement 🌷')}
+/* nom de fichier sans accent ni emoji : certains téléphones l'abîment sinon */
+fn=fn.normalize('NFD').replace(/[^\x20-\x7e]/g,'').replace(/-+(?=\.)/,'');const ag=/\.ics$/.test(fn);
+try{const u=URL.createObjectURL(new Blob([txt],{type:(ag?'text/calendar':'text/csv')+';charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(ag?'Ton rappel part dans les téléchargements de ton téléphone. Ouvre-le pour l’ajouter à ton agenda 🌷':'Ton export comptable part dans les téléchargements de ton téléphone 🌷',null,7000);return}catch(e){logErr('fichier',e)}
+const f=$('#fb');if(f){f.hidden=false;$('#fbt').value=txt;toast('Copie le texte ci-dessous et garde-le précieusement 🌷')}else toast('Le fichier n’a pas pu être enregistré ici 🌷')}
 async function toDrive(name,text,mime){const mcp=typeof claude!=='undefined'&&await claude.use('mcp');
 if(!mcp){toast('La copie vers le Drive n’est pas disponible ici. Utilise « Exporter » à la place 🌷');return false}
 try{await mcp.callTool('Google Drive','create_file',{title:name,textContent:text,contentMimeType:mime,disableConversionToGoogleType:true});return true}
