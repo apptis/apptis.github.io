@@ -5082,7 +5082,7 @@ async function updChk(){const ok='serviceWorker' in navigator&&/^https?:$/.test(
 try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!UPDHAD){UPDHAD=true;return}UPDW=true;updBar();updSt()})}catch(e){}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="updchk"],[data-act="updgo"],[data-act="updlater"],[data-act="jrcopy"],[data-act="jrclr"]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.act;if(a==='updchk')return updChk();if(a==='jrcopy'){const tx=logTxt();const ok=()=>toast('Journal copié 🌷');try{navigator.clipboard.writeText(tx).then(ok,()=>{window.prompt('Copie ce texte :',tx)})}catch(x){window.prompt('Copie ce texte :',tx)}return}if(a==='jrclr'){try{localStorage.removeItem(LOGK)}catch(x){}toast('Journal vidé 🌷');if(typeof render==='function')render();return}if(a==='updlater'){const b=$('#updbar');if(b)b.remove();return}try{save()}catch(x){}location.reload()},true);
 
-window.LB_VERSION='403';
+window.LB_VERSION='409';
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 </script></body></html>
 
