@@ -970,7 +970,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='438',FBMAIL='picsbythais@gmail.com';
+const APPV='439',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 async function fbShot(bl){try{const w=innerWidth,h=innerHeight,ht=document.documentElement,cl=document.body.cloneNode(true);cl.querySelectorAll('script,#fbq').forEach(n=>n.remove());
 if(bl){const tw=document.createTreeWalker(cl,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())if(/\d/.test(tw.currentNode.nodeValue)&&!/^(STYLE|SCRIPT|TEXTAREA)$/.test(tw.currentNode.parentNode.nodeName))L.push(tw.currentNode);L.forEach(n=>{const sp=document.createElement('span');sp.setAttribute('style','filter:blur(7px)');n.parentNode.replaceChild(sp,n);sp.appendChild(n)});cl.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(n=>n.setAttribute('style',(n.getAttribute('style')||'')+';filter:blur(7px)'))}cl.style.margin='-'+(scrollY||0)+'px 0 0 0';cl.style.transform='none';
@@ -2549,23 +2549,26 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 const BLP=()=>MODE()==='pro'&&PRO(),
 bilTx=()=>BLP()?{h:'Budget pro',inc:'Rentrées',fix:'Charges fixes',cr:'Urssaf et impôt',env:'Dépenses',rest:'Il me reste'}:{h:'Budget mensuel',inc:'Revenus',fix:'Charges fixes',cr:'Crédits / Dettes',env:'Variables',rest:'Reste à vivre'},
 bilNote=()=>BLP()?((S.pro.notes&&S.pro.notes[cur])||''):(M(cur).note||'');
-function bilFix(o,k){const x=o.x,l={t:'fix',id:x.id,n:x.n||'Charge',a:x.a*o.n,d:(x.f==='m'&&x.d&&!(+x.iv>1))?x.d:null};if(l.d)l.pd=x.pro?pdn(x,M(k)):pdOf(x.id,l.d,k);{const bk=(x.bk||'').trim();if(bk)l.bk=bk;try{l.fq=fqL(x)}catch(e){}}if(l.d){const [yy,mm]=k.split('-').map(Number),dd=Math.min(+l.d,new Date(yy,mm,0).getDate());l.dt=dd+'/'+String(mm).padStart(2,'0')+'/'+String(yy).slice(2)}if(x.eng&&renew(x)){const rr=renew(x),nn=rdays(rr);l.eng=x.eng;l.rn='le '+rr.getDate()+'/'+String(rr.getMonth()+1).padStart(2,'0')+'/'+String(rr.getFullYear()).slice(2)+' ('+(nn===0?'aujourd’hui':nn===1?'demain':'dans '+nn+' jours')+')'}if(x.nt||(x.e&&!x.cr)){const z=[];if(x.nt)z.push(x.nt);if(x.e&&!x.cr)z.push('fin '+x.e.slice(5)+'/'+x.e.slice(2,4));l.sub=z.join(' · ')}if(x.cr){const r=crRest(x,k),e=crEnd(x,k),p=[];if(r!=null)p.push('reste '+eur(r));if(e)p.push('fin '+(e.est?'~':'')+e.t.slice(5)+'/'+e.t.slice(0,4));l.sub=(x.nt?x.nt+' · ':'')+p.join(' · ');}return l}
+function bilFix(o,k){const x=o.x,l={t:'fix',jr:bilJr(x,k),id:x.id,n:x.n||'Charge',a:x.a*o.n,d:(x.f==='m'&&x.d&&!(+x.iv>1))?x.d:null};if(l.d)l.pd=x.pro?pdn(x,M(k)):pdOf(x.id,l.d,k);{const bk=(x.bk||'').trim();if(bk)l.bk=bk;try{l.fq=fqL(x)}catch(e){}}if(l.d){const [yy,mm]=k.split('-').map(Number),dd=Math.min(+l.d,new Date(yy,mm,0).getDate());l.dt=dd+'/'+String(mm).padStart(2,'0')+'/'+String(yy).slice(2)}if(x.eng&&renew(x)){const rr=renew(x),nn=rdays(rr);l.eng=x.eng;l.rn='le '+rr.getDate()+'/'+String(rr.getMonth()+1).padStart(2,'0')+'/'+String(rr.getFullYear()).slice(2)+' ('+(nn===0?'aujourd’hui':nn===1?'demain':'dans '+nn+' jours')+')'}if(x.nt||(x.e&&!x.cr)){const z=[];if(x.nt)z.push(x.nt);if(x.e&&!x.cr)z.push('fin '+x.e.slice(5)+'/'+x.e.slice(2,4));l.sub=z.join(' · ')}if(x.cr){const r=crRest(x,k),e=crEnd(x,k),p=[];if(r!=null)p.push('reste '+eur(r));if(e)p.push('fin '+(e.est?'~':'')+e.t.slice(5)+'/'+e.t.slice(0,4));l.sub=(x.nt?x.nt+' · ':'')+p.join(' · ');}return l}
 /* Rentrées pro classées par activité ; sans activité sûre, on le signale au lieu de deviner */
 const BLG={...TS,'':TYQ};
 function bilGrp(L){return Object.keys(BLG).map(g=>({g,n:BLG[g],L:L.filter(l=>l.g===g)})).filter(o=>o.L.length).map(o=>({...o,a:Math.round(o.L.reduce((t,l)=>t+l.a,0)*100)/100}))}
 function bilDataPro(){const k=cur,m=pm(k),B=bpData(),D={inc:[],fix:[],cr:[],env:[]},r2=n=>Math.round(n*100)/100;
 const ty={};m.es.forEach(o=>ty[o.x.id]=bilTy(o.x));D.inc=bilGrp(B.inc.map(x=>({t:'pi',id:x.id,n:x.n,a:x.a,d:x.d,sub:x.sub,g:ty[x.id]||''}))).flatMap(o=>o.L);
-D.fix=M(k).b.fix.filter(x=>x.pro).map(x=>({x,n:occ(x,k)})).filter(o=>o.n).map(o=>bilFix(o,k));
+D.fix=M(k).b.fix.filter(x=>x.pro).map(x=>({x,n:occ(x,k)})).filter(o=>o.n).map(o=>bilFix(o,k));D.fix=bilChr(D.fix);
 D.cr=B.tx.map(x=>({t:'tx',id:x.n,n:x.n,a:r2(x.a)}));
 D.env=B.vr.map(x=>({t:'pe',id:x.id,n:x.n,a:x.a,d:x.d,sub:x.sub})).sort((a,b)=>b.a-a.a);
 const sm=L=>r2(L.reduce((t,l)=>t+l.a,0));D.T={inc:r2(m.brut),f:sm(D.fix),c:sm(D.cr),v:sm(D.env),vs:sm(D.env),rest:r2(m.rest)};return D}
+/* Revenus et charges fixes : dans l'ordre des dates du mois ; sans date, dans l'ordre de création, à la suite */
+function bilJr(x,k){if(x.d==null||x.d==='')return null;const l=dts(x.f,x.d,x.s||k,x.e,k,x.iv);return l.length?Math.min(...l):null}
+function bilChr(L){return L.map((l,i)=>({l,i,j:l.jr!=null?+l.jr:99})).sort((a,b)=>a.j-b.j||a.i-b.i).map(o=>o.l)}
 function bilData(){if(BLP())return bilDataPro();const k=cur,m=M(k),b=m.b,c=calc(k),D={inc:[],fix:[],cr:[],env:[]};
 b.inc.filter(x=>m.got[x.id]!==false).forEach(x=>D.inc.push({t:'inc',id:x.id,n:x.n||'Rentrée d’argent',a:+x.a||0,pd:m.got[x.id]===true}));
-m.ex.filter(x=>!x.off).forEach(x=>D.inc.push({t:'ex',id:x.id,n:x.n||'Rentrée ponctuelle',a:+x.a||0}));
+m.ex.filter(x=>!x.off).forEach(x=>{const j=String(x.d||'').slice(0,7)===k?+x.d.slice(8,10)||null:null;D.inc.push({t:'ex',id:x.id,n:x.n||'Rentrée ponctuelle',a:+x.a||0,d:j,jr:j})});D.inc=bilChr(D.inc);
 if(m.carry)D.inc.push({t:'carry',id:'c',n:m.carry>0?'Report du mois d’avant':'Dépassement reporté',a:m.carry});
 c.fx.forEach(o=>{const l=bilFix(o,k);(o.x.cr?D.cr:D.fix).push(l)});
 try{owVol('d',1).cal.forEach(z=>{const c=z.c,o=c.o,du=o.due||'',cnt=du.slice(0,7)===k,l={t:'dt',id:c.ref,n:'Emprunt à '+(o.w||'un ami'),a:0,ax:eur(c.r.left),sub:(du?'à rendre le '+du.slice(8,10)+'/'+du.slice(5,7)+'/'+du.slice(2,4):'sans date')+' · hors total'};D.cr.push(l)})}catch(e){}
-(b.sav||[]).forEach(pl=>{if(!(pl.a>0))return;const g=S.goals.find(z=>z.id===pl.id),ac=g||S.sv.find(z=>z.id===pl.id);D.fix.push({t:'sav',id:pl.id,n:ac?(g?'Objectif ':'Épargne ')+(ac.n||''):'Épargne',a:+pl.a})});
+(b.sav||[]).forEach(pl=>{if(!(pl.a>0))return;const g=S.goals.find(z=>z.id===pl.id),ac=g||S.sv.find(z=>z.id===pl.id);D.fix.push({t:'sav',id:pl.id,n:ac?(g?'Objectif ':'Épargne ')+(ac.n||''):'Épargne',a:+pl.a})});D.fix=bilChr(D.fix);
 b.env.forEach(e=>D.env.push({t:'env',id:e.id,n:e.n||'Enveloppe',a:Math.round((c.es[e.id]||0)*100)/100,pv:+e.a||0}));D.env.sort((a,b)=>b.a-a.a);
 const sm=L=>Math.round(L.reduce((t,l)=>t+l.a,0)*100)/100;D.T={inc:c.inc,f:sm(D.fix),c:sm(D.cr),v:c.envB,vs:sm(D.env)};D.T.rest=Math.round((D.T.inc-D.T.f-D.T.c-D.T.v)*100)/100;return D}
 function bilveList(){const bb=M(cur).b;$('#sh').innerHTML=`<div class="pan"><button type="button" class="bret" data-act="close">‹ Retour</button><div class="row0" style="align-items:flex-start;margin:0"><h3>Modifier mes enveloppes</h3><button class="x" data-act="close" aria-label="Fermer" style="margin:-6px -10px 0 0;font-size:22px">✕</button></div><p class="mu sm" style="margin:0 0 6px">Touche une enveloppe pour changer son nom ou son montant.</p>${bb.env.map((e,k)=>`<button type="button" class="btn soft" data-act="bile" data-k="env" data-i="${esc(e.id)}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;margin-top:6px"><span style="display:flex;align-items:center;gap:8px;min-width:0"><span class="dot" style="background:${ecol(e,k)}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.n)}</span></span><span style="white-space:nowrap;font-weight:400">${eur(+e.a||0)}</span></button>`).join('')}<button class="btn" data-act="bila" data-k="env" style="margin-top:12px">+ Nouvelle enveloppe</button><button class="btn ghost" data-act="close">Fermer</button></div>`;$('#sh').className='open'}
@@ -5158,7 +5161,7 @@ async function updAuto(){if(document.hidden||UPDW||navigator.onLine===false||Dat
 document.addEventListener('visibilitychange',updAuto);window.addEventListener('focus',updAuto);window.addEventListener('online',updAuto);setInterval(updAuto,18e5);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="updchk"],[data-act="updgo"],[data-act="updlater"],[data-act="jrcopy"],[data-act="jrclr"]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.act;if(a==='updchk')return updChk();if(a==='jrcopy'){const tx=logTxt();const ok=()=>toast('Journal copié 🌷');try{navigator.clipboard.writeText(tx).then(ok,()=>{window.prompt('Copie ce texte :',tx)})}catch(x){window.prompt('Copie ce texte :',tx)}return}if(a==='jrclr'){try{localStorage.removeItem(LOGK)}catch(x){}toast('Journal vidé 🌷');if(typeof render==='function')render();return}if(a==='updlater'){const b=$('#updbar');if(b)b.remove();return}try{save()}catch(x){}location.reload()},true);
 
-window.LB_VERSION='438';
+window.LB_VERSION='439';
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 </script></body></html>
 
