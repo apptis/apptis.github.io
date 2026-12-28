@@ -709,7 +709,7 @@ div.big.bsd:not(.seg){zoom:calc(var(--bs,1)*.55)}
 .nvw .obf2{position:sticky;bottom:0;background:var(--bg);padding-top:8px}.nvw .obm{padding-bottom:18px}
 .nvbd{display:inline-block;background:var(--ac);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
 .nvgo{width:100%;font:inherit;cursor:pointer;color:inherit;display:flex}.nvgo:active{background:var(--as)}.nvch2{align-self:center;color:var(--rd);font-size:24px;line-height:1}.nvwhere{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0 6px;color:var(--mu);font-size:15px}.nvtb.tab{display:inline-flex;flex-direction:column;align-items:center;width:auto;min-width:0;flex:none;pointer-events:none;background:none;border:0;padding:0 4px;font-size:13px}
-.nvbt{display:inline-flex;width:36px;height:36px;border-radius:12px;background:#6fb7f5;color:#fff;align-items:center;justify-content:center}.nvwhere b{color:var(--tx)}.obm a[data-nv]{color:var(--rd);text-decoration:underline;font-weight:700}
+.nvwhere .nvbt{display:inline-flex;width:36px;height:36px;border-radius:12px;background:#6fb7f5;color:#fff;align-items:center;justify-content:center}.nvwhere b{color:var(--tx)}.obm a[data-nv]{color:var(--rd);text-decoration:underline;font-weight:700}
 .nvbig{font-size:54px;font-weight:800;color:var(--ac);margin:20px 0 10px;font-variant-numeric:tabular-nums;line-height:1.1}
 .nvbar{height:10px;border-radius:5px;background:var(--bd);margin:6px 24px;overflow:hidden}.nvbar i{display:block;height:100%;background:var(--ac);border-radius:5px;transition:width .35s}
 .nvch{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:12px 0}
@@ -1031,7 +1031,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='479',FBMAIL='picsbythais@gmail.com';
+const APPV='480',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 /* La capture redessine l’écran : tout ce que la copie de la page oublie (images, polices, thème, défilement, champs remplis) est remis ici. */
 const FBU=new Map();
