@@ -1051,7 +1051,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='492',FBMAIL='picsbythais@gmail.com';
+const APPV='493',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 /* La capture redessine l’écran : tout ce que la copie de la page oublie (images, polices, thème, défilement, champs remplis) est remis ici. */
 const FBU=new Map();
@@ -5628,7 +5628,7 @@ async function updAuto(){if(document.hidden||UPDW||navigator.onLine===false||Dat
 document.addEventListener('visibilitychange',updAuto);window.addEventListener('focus',updAuto);window.addEventListener('online',updAuto);setInterval(updAuto,18e5);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="updchk"],[data-act="updgo"],[data-act="updlater"],[data-act="jrcopy"],[data-act="jrclr"]');if(!t)return;e.stopPropagation();e.preventDefault();const a=t.dataset.act;if(a==='updchk')return updChk();if(a==='jrcopy'){const tx=logTxt();const ok=()=>toast('Journal copié 🌷');try{navigator.clipboard.writeText(tx).then(ok,()=>{window.prompt('Copie ce texte :',tx)})}catch(x){window.prompt('Copie ce texte :',tx)}return}if(a==='jrclr'){try{localStorage.removeItem(LOGK)}catch(x){}toast('Journal vidé 🌷');if(typeof render==='function')render();return}if(a==='updlater'){const b=$('#updbar');if(b)b.remove();popTop();return}try{save()}catch(x){}location.reload()},true);
 
-window.LB_VERSION='456';
+window.LB_VERSION=APPV;
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 </script></body></html>
 
