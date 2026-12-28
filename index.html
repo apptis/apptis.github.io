@@ -54,6 +54,13 @@ body.shr-on{overflow:hidden}body.shr-on #sh{z-index:30}
 #sh .ndp .ndo{width:auto;flex:none;margin:0;min-height:44px;padding:0 22px;background:color-mix(in srgb,var(--ac) 84%,#000);color:#fff}
 #sh .ndp #se:not(:empty){margin:0 2px 8px}.ndm>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin:4px 0;color:var(--rd);font-weight:600;font-size:15px;cursor:pointer}.ndm>summary::-webkit-details-marker{display:none}.ndm>summary small{display:block;color:var(--mu);font-weight:400;font-size:12.5px}.ndm>summary::after{content:'▾';flex:none}.ndm[open]>summary::after{content:'▴'}.ndm:not([open])~.btn:is([data-act=ok],[data-act=pok]){display:none}
 #sh.pflt .pan::before{display:none!important}
+/* Fenêtre « verre » : au centre, translucide, bords transparents */
+#sh:has(>.vr){align-items:center;padding:16px}#sh .pan.pan.vr{margin:auto;max-width:440px;max-height:90%;padding:18px 16px 8px;border-radius:36px;background:color-mix(in srgb,var(--cd) 82%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border:1.5px solid color-mix(in srgb,#fff 88%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 26px 60px rgba(58,29,42,.35);animation:ptPop .22s cubic-bezier(.2,.9,.3,1)}#sh .pan.pan.vr::before{display:none}
+#sh .pan.pan.vr input:not([type=checkbox]):not([type=file]),#sh .pan.pan.vr select,#sh .pan.pan.vr textarea{background-color:var(--vf,var(--cd));border-radius:22px;padding-left:16px}#sh .pan.pan.vr .btn{border-radius:22px}#sh .pan.pan.vr .btn.ghost{color:var(--rd)}#sh .pan.pan.vr .chip:not(.on){background:var(--vf,var(--cd));color:var(--tx)}
+#sh .pan.pan.vr #ndl{background:var(--vf,var(--cd));border-radius:0 0 22px 22px}#sh .pan.pan.vr #ndl button{padding-left:16px}#sh .pan.pan.vr .ndb.op>input{border-radius:22px 22px 0 0}
+html[data-theme=dark] #sh .pan.pan.vr{--vf:var(--bg);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px rgba(0,0,0,.6)}@media(prefers-color-scheme:dark){html:not([data-theme=light]) #sh .pan.pan.vr{--vf:var(--bg);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 60px rgba(0,0,0,.6)}}
+@media(prefers-reduced-motion:reduce){#sh .pan.pan.vr{animation:none}}@media(prefers-reduced-transparency:reduce){#sh .pan.pan.vr{background:var(--cd)}}
+
 #sh.pflt .pan{background:var(--cd)!important;background-image:none!important;border:1px solid var(--bd)}
 @keyframes ptPop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#sh.pflt .pan{animation:none}}
@@ -4550,17 +4557,17 @@ $('#sh').innerHTML=`<div class="pan"><h3>${k==='exp'?'Nouvelle dépense':'Rentr�
 if(k==='exp')ndGrp('exp');shOpen();phLoad();setTimeout(()=>{const f=$('#sa');if(f)f.focus()},60)}
 /* ===== Nouvelle dépense (perso et pro) : l'essentiel d'abord, le reste dans un volet ===== */
 let NDK=null;
-function ndGrp(kd){NDK=kd;const P=$('#sh .pan'),pro=kd==='pe',sa=$('#sa'),bk=$(pro?'#pbk':'#sbk'),se=$('#se');if(!P||!sa||!bk||!se)return;P.classList.add('ndp');
+function ndGrp(kd){NDK=kd;const P=$('#sh .pan'),pro=kd==='pe',sa=$('#sa'),bk=$(pro?'#pbk':'#sbk'),se=$('#se');if(!P||!sa||!bk||!se)return;P.classList.add('ndp','vr');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e},sn=$('#sn');if(sn&&!pro)sn.placeholder='C’était quoi ? (ex. Biocoop)';sa.setAttribute('aria-label','Montant');
 let eu=sa.closest('.eu');if(!eu){eu=el('span','eu');sa.before(eu);eu.append(sa)}
 const R=el('div','ndr'),tk=el('div');tk.id='ndtk';eu.before(R);R.append(eu,tk);
-const D=el('details','ndm','<summary><span>'+(pro?'＋ Date, note, justificatif…':'＋ Date, note, photo, saisie rapide')+'<small id="ndd"></small></span></summary>'),B=el('div','ndb'),W=el('div','ndr'),ok=el('button','btn ndo','OK');
+const D=el('details','ndm','<summary><span>'+(pro?'＋ Date, répétition, justificatif…':'＋ Date, note, photo, saisie rapide')+'<small id="ndd"></small></span></summary>'),B=el('div','ndb'),W=el('div','ndr'),ok=el('button','btn ndo','OK');
 ok.type='button';ok.dataset.act=pro?'pok':'ok';ok.setAttribute('aria-label','OK, ajouter la dépense');
 const lb=bk.closest('label');(lb||bk).before(W);
 bk.removeAttribute('list');bk.readOnly=true;bk.placeholder='Quel compte ?';Object.entries({role:'combobox','aria-label':'Quel compte ?','aria-haspopup':'listbox','aria-expanded':'false','aria-controls':'ndl',autocomplete:'off'}).forEach(([k,v])=>bk.setAttribute(k,v));
 const ar=el('button','nda','▾');ar.type='button';ar.tabIndex=-1;ar.setAttribute('aria-hidden','true');const l=el('div');l.id='ndl';l.hidden=true;l.setAttribute('role','listbox');l.setAttribute('aria-label','Mes comptes');
 B.append(bk,ar,l);W.append(B,ok);if(lb)lb.remove();
-if(pro){const dl=$('#sd').closest('label');D.append(dl);let n=W.nextSibling;while(n&&n!==se){const x=n.nextSibling;D.append(n);n=x}W.after(se,D)}
+if(pro){const dl=$('#sd').closest('label');D.append(dl,...[$('#pfqc'),$('#pcw')].filter(Boolean));D.addEventListener('click',()=>setTimeout(ndDate,0));let n=W.nextSibling;while(n&&n!==se){const x=n.nextSibling;D.append(n);n=x}W.after(se,D)}
 else{const qq=$('#qq').parentElement,di=$('#dicb'),dp=$('#dp');D.append($('#sd'),$('#snt'),$('#phs'),qq);W.after(se,...[di,dp].filter(Boolean),D);$('#sd').setAttribute('aria-label','Date')}
 const nv=$('#nenv');if(nv&&sn){const c=P.querySelector('.chips');if(c)c.after(nv)}
 bk.addEventListener('click',()=>{if(bk.readOnly)ndOpen(l.hidden)});ar.addEventListener('click',()=>{bk.readOnly=true;ndOpen(l.hidden)});
@@ -4574,7 +4581,7 @@ const v=bk.value.trim(),L=allBanks();if(v&&!L.includes(v))L.unshift(v);
 l.innerHTML=L.map(n=>`<button type="button" role="option" aria-selected="${n===v}" class="${n===v?'on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')+(v?'<button type="button" role="option" aria-selected="false" class="nd0" data-k="0">Sans compte</button>':'')+'<button type="button" role="option" aria-selected="false" class="ndn" data-k="new">＋ Autre compte</button>';
 l.scrollIntoView({block:'nearest'});if(foc)(l.querySelector('.on')||l.firstElementChild).focus()}
 document.addEventListener('pointerdown',e=>{const l=$('#ndl');if(l&&!l.hidden&&!e.target.closest('.ndb'))ndOpen(false)});
-function ndDate(){const d=$('#sd'),o=$('#ndd');if(d&&o)o.textContent='Date : '+(!d.value||d.value===today()?'aujourd’hui':fmtDMY(d.value))}
+function ndDate(){const d=$('#sd'),o=$('#ndd'),f=NDK==='pe'&&$('#pfqc .chip.on');if(d&&o)o.textContent='Date : '+(!d.value||d.value===today()?'aujourd’hui':fmtDMY(d.value))+(f?' · '+f.textContent.trim():'')}
 /* le bouton Ticket : appareil photo, puis « Ticket ✓ » qui montre la photo */
 function ndTk(){const w=$('#ndtk');if(!w)return;const pro=NDK==='pe',has=pro?!!(pS&&pS.jf):!!(nPh&&nPh.tk);
 w.innerHTML='<button type="button" class="btn soft" aria-label="'+(has?'Ticket ajouté, voir la photo':'Ticket, prendre en photo')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>'+(has?'Ticket ✓':'Ticket')+'</span></button>'+(has?'':'<input type="file" accept="image/*" capture="environment" hidden '+(pro?'data-jslot="1"':'data-slot="tk"')+'>');
