@@ -1756,8 +1756,8 @@ const MA=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','
 const mp=(x,f,val,ph)=>`<span class="mp"><span class="mt${val?'':' mu'}">${val?mfmt(val):ph}</span><input type="month" data-k="fix" data-i="${x.id}" data-f="${f}" value="${esc(val)}" aria-label="${f==='s'?'Début':'Fin'}"></span>`;
 let mpI=null,mpY=0;
 const MFL=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-function mpDraw(){const i=mpI;if(!i)return;const v=i.value,mn=i.min||'',tm=today().slice(0,7),clr=i.dataset.f==='e'||i.id==='gb'||i.id==='se2';
-$('#mpo').innerHTML=`<div class="pan"><div class="mph"><button data-mp="py" aria-label="Année précédente">‹</button><b>${mpY}</b><button data-mp="ny" aria-label="Année suivante">›</button></div><div class="mpg">${MFL.map((n,k)=>{const val=mpY+'-'+String(k+1).padStart(2,'0');return`<button data-mp="pick" data-v="${val}" class="${val===v?'on':''} ${val===tm?'now':''}" ${mn&&val<mn?'disabled':''}>${n}</button>`}).join('')}</div>${clr&&v?'<button class="btn ghost" data-mp="clr">Effacer</button>':''}<button class="btn ghost" data-mp="x">Fermer</button></div>`}
+function mpDraw(){const i=mpI;if(!i)return;const re=!!$('#mpo .pan');const v=i.value,mn=i.min||'',tm=today().slice(0,7),clr=i.dataset.f==='e'||i.id==='gb'||i.id==='se2';
+$('#mpo').innerHTML=`<div class="pan"><div class="mph"><button data-mp="py" aria-label="Année précédente">‹</button><b>${mpY}</b><button data-mp="ny" aria-label="Année suivante">›</button></div><div class="mpg">${MFL.map((n,k)=>{const val=mpY+'-'+String(k+1).padStart(2,'0');return`<button data-mp="pick" data-v="${val}" class="${val===v?'on':''} ${val===tm?'now':''}" ${mn&&val<mn?'disabled':''}>${n}</button>`}).join('')}</div>${clr&&v?'<button class="btn ghost" data-mp="clr">Effacer</button>':''}<button class="btn ghost" data-mp="x">Fermer</button></div>`;if(re)$('#mpo .pan').style.animation='none'}
 function mpClose(){const o=$('#mpo');if(o)o.remove();mpI=null}
 function mpSet(val){const i=mpI;if(!i)return;i.value=val;mpClose();i.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('click',e=>{const t=e.target;
