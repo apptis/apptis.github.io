@@ -2974,12 +2974,12 @@ const crUd=snap=>()=>{S=undoMerge(snap);save();render();if($('#sh').className===
 let CWL=[];
 function crWhoF(q){const k=crKey(q);if(!k)return[];const sc=o=>{let b=9;[o.n].concat(o.c&&o.c.al||[]).forEach(n=>{const t=crKey(n);b=Math.min(b,t===k?0:t.startsWith(k)?1:t.split(/[\s'’-]+/).some(w=>w.startsWith(k))?2:k.length>1&&t.includes(k)?3:9)});return b};return CWL.map(o=>[sc(o),o]).filter(z=>z[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n))}
 /* « Mes clients » sous un champ où l'on écrit un nom (rentrée pro, commande) : on touche un nom, ou on écrit et les noms proches apparaissent. Rien ne s'affiche sans client. */
-let KPA='';const kpL=()=>crList().filter(o=>o.n).sort((a,b)=>crLast(b).localeCompare(crLast(a))),
+let KPA='';const kpL=()=>crList().filter(o=>o.n),
 kpH=(id,q)=>{KPA='';return`<div class="kpw" data-cp="${id}" aria-live="polite">${kpI(id,q)}</div>`};
 function kpI(id,q){const L=CWL=kpL();q=String(q||'').trim();if(!L.length)return'';
 const F=q?crWhoF(q):[];if(q&&(!F.length||F[0][0]===0))return'';
-const all=KPA===id,N=q?F.slice(0,6).map(z=>z[1]):all?L.slice().sort((a,b)=>a.n.localeCompare(b.n)):L.slice(0,3);
-return`<div class="mu sm" style="margin:0 2px 4px">${q?'C’est un de tes clients ?':'Mes clients'}</div><div class="chips${all&&!q?' kpa':''}">${N.map(o=>crChip(0,'kp_c',o.n,esc(o.n),` data-cp="${id}"`)).join('')}${!q&&L.length>3?crChip(0,'kp_a','',all?'Voir moins':'Voir tous '+nbC(L.length),` data-cp="${id}" aria-expanded="${all}"`):''}</div>`}
+const all=KPA===id,N=q?F.slice(0,6).map(z=>z[1]):all?L.sort((a,b)=>a.n.localeCompare(b.n)):[];
+return`${q||all?`<div class="mu sm" style="margin:0 2px 4px">${q?'C’est un de tes clients ?':'Mes clients'}</div>`:''}<div class="chips${all&&!q?' kpa':''}">${N.map(o=>crChip(0,'kp_c',o.n,esc(o.n),` data-cp="${id}"`)).join('')}${!q?crChip(0,'kp_a','',all?'Voir moins':'Voir tous mes clients '+nbC(L.length),` data-cp="${id}" aria-expanded="${all}"`):''}</div>`}
 const kpD=id=>{const e=$('#sh .kpw[data-cp='+id+']'),f=$('#'+id);if(e&&f)e.innerHTML=kpI(id,f.value)};
 document.addEventListener('input',e=>{const t=e.target;if(t&&/^(sn|pcl|ocl)$/.test(t.id))kpD(t.id)});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#sh [data-act=kp_c],#sh [data-act=kp_a]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();const id=t.dataset.cp,f=$('#'+id);if(!f)return;
