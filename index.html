@@ -442,7 +442,7 @@ details[data-sec=bkpr]>summary{display:flex!important;align-items:center;gap:10p
 :root[data-pal=eclair][data-cac]{--onac:#FFFFFF}
 html[data-pal=eclair]:not(.read) body{font-family:'Nunito eclair',ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
 html[data-pal=eclair]:not([data-gm]) .top>b::after{font-family:'Nunito eclair',sans-serif;font-size:17px}
-:root[data-pal=eclair]:not([data-gm]):not([data-cac]) :is(.ptfab,.ptapp-n,.nbp,.sdseg button.on,#amw .amsb.on,.amadd-b,#updbar button:not(.upl),.btn:not(.soft):not(.ghost):not(.grn),.cc.now b,.fab,.mpg button.on,.md.on,.bhd,.lpx,.lp-sel .x,.qiz button,#fmic,.orgm details.orgi .orga button.orgp[data-act=orgx],.tedb [data-edok],.tbtn.tpri,.tadd .tsec,.fgw.op,.sobn,.brv span:first-child,.nvbd,.nvbt .nvn,#sh .tsg button.on){color:var(--onac)!important}
+:root[data-pal=eclair]:not([data-gm]):not([data-cac]) :is(.ptapp-n,.nbp,.sdseg button.on,#amw .amsb.on,.amadd-b,#updbar button:not(.upl),.btn:not(.soft):not(.ghost):not(.grn),.cc.now b,.fab,.mpg button.on,.md.on,.bhd,.lpx,.lp-sel .x,.qiz button,#fmic,.orgm details.orgi .orga button.orgp[data-act=orgx],.tedb [data-edok],.tbtn.tpri,.tadd .tsec,.fgw.op,.sobn,.brv span:first-child,.nvbd,.nvbt .nvn,#sh .tsg button.on){color:var(--onac)!important}
 :root[data-pal=eclair]:not([data-gm]):not([data-cac]) .top .lgo path{fill:var(--jn);stroke:#14213D;stroke-width:1.2;stroke-linejoin:round}:root[data-pal=eclair]:not([data-gm]):not([data-cac])[data-dk] .top .lgo path{stroke:none}
 :root[data-pal=eclair]:not([data-gm]):not([data-cac]) .tab span{background:transparent;color:var(--mu);opacity:1;box-shadow:none}:root[data-pal=eclair]:not([data-gm]):not([data-cac]) .tab span svg{stroke:currentColor}:root[data-pal=eclair]:not([data-gm]):not([data-cac]) .tab.on{background:transparent;color:var(--tx)}:root[data-pal=eclair]:not([data-gm]):not([data-cac]) .tab.on span{background:var(--jn);color:#14213D}
 :root[data-pal=eclair]:not([data-gm]):not([data-cac]) .hero{background:var(--cd)}:root[data-pal=eclair]:not([data-gm]):not([data-cac]) .hero:has(.enva){background:none;box-shadow:none;padding-left:0;padding-right:0}
@@ -1164,7 +1164,7 @@ else if(k.startsWith('sv:')){const ac=S.sv.find(z=>z.id===k.slice(3));if(!ac)ret
 else{const g=S.goals.find(z=>z.id===k.slice(3));if(!g)return;g.saved=rd(g.saved+am);gLog(g,am,'man',today(),'Fin de mois');const a2=S.sv.find(z=>z.id===g.acc);if(a2)a2.bal=rd(a2.bal+am);msg='Ajouté à « '+(g.n||'Objectif')+' » ✓'}
 m.eomMoved=Math.round(((m.eomMoved||0)+am)*100)/100;(m.eomL=m.eomL||[]).push({id:uid(),k:k,am:am,l:d[1],t:today(),r:R});S.set=S.set||{};S.set.eomk=today().slice(0,7);save();render();eomSheet();toast(msg,()=>{S=undoMerge(snap);save()})}
 /* ===== Signaler un problème (secouer ou bouton) ===== */
-const APPV='566',FBMAIL='picsbythais@gmail.com';
+const APPV='567',FBMAIL='picsbythais@gmail.com';
 let FB={t:'bug',img:null,blob:null,on:true,busy:false};
 /* La capture redessine l’écran : tout ce que la copie de la page oublie (images, polices, thème, défilement, champs remplis) est remis ici. */
 const FBU=new Map();
